@@ -101,8 +101,8 @@ export const FEATURED: FeaturedProject[] = [
     tech: ["React", "TypeScript", "Node.js", "Fastify", "Groq", "Browser extension APIs"],
     // Requested domain https://voxflow.devs.surf/ does not resolve yet (checked 2026-12-11).
     // Switch liveUrl/displayUrl to it once its DNS is live.
-    liveUrl: "https://voxflow-one.vercel.app/",
-    displayUrl: "voxflow-one.vercel.app",
+    liveUrl: "https://voxflowai.devs.surf",
+    displayUrl: "voxflowai.devs.surf",
     githubUrl: "https://github.com/sujallgarg/voxflow",
     image: "/projects/voxflow.webp",
   },
