@@ -1,27 +1,31 @@
-import { AboutSection } from "@/components/AboutSection";
-import { BuildingInPublic } from "@/components/BuildingInPublic";
-import { ContactFooter } from "@/components/ContactFooter";
-import { ExperimentsSection } from "@/components/ExperimentsSection";
-import { Hero } from "@/components/Hero";
-import { HowIWork } from "@/components/HowIWork";
-import { ScrollProgressBar } from "@/components/MotionPrimitives";
-import { Navbar } from "@/components/Navbar";
-import { SelectedWork } from "@/components/SelectedWork";
+import { Experience } from "@/components/cinematic/Experience";
+import {
+  Contact,
+  Hero,
+  Lab,
+  Manifesto,
+  Marquee,
+  Nav,
+  Process,
+  Stats,
+  Work,
+} from "@/components/cinematic/Sections";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <ScrollProgressBar />
-      <Navbar />
+    <>
+      <Experience />
+      <Nav />
       <main>
         <Hero />
-        <SelectedWork />
-        <ExperimentsSection />
-        <BuildingInPublic />
-        <AboutSection />
-        <HowIWork />
+        <Manifesto />
+        <Marquee />
+        <Work />
+        <Stats />
+        <Lab />
+        <Process />
+        <Contact />
       </main>
-      <ContactFooter />
-    </div>
+    </>
   );
 }
