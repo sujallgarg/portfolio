@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -23,62 +23,67 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE_URL = "https://sujalgarg.vercel.app";
+const TITLE = "Sujal Garg — Full-Stack Developer & AI Automation Engineer";
+const DESCRIPTION =
+  "Sujal Garg is a full-stack developer and AI automation engineer from India building AI-powered products, SaaS applications and automation tools, including Scenara, VoxFlow and Roast Arena.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Sujal Garg — Independent Product Builder & Full-Stack Developer",
-    template: "%s | Sujal Garg",
-  },
-  description:
-    "Sujal Garg is an Independent Product Builder, Full-Stack Developer, and AI Automation Engineer based in India. Building AI products, SaaS platforms, and interactive web experiences.",
+  title: { default: TITLE, template: "%s | Sujal Garg" },
+  description: DESCRIPTION,
   keywords: [
     "Sujal Garg",
-    "Independent Product Builder",
     "Full-Stack Developer",
     "AI Automation Engineer",
+    "Indie maker",
+    "SaaS",
+    "AI agents",
     "Next.js",
     "TypeScript",
     "Scenara",
     "VoxFlow",
-    "ZenTower",
     "Roast Arena",
     "India",
   ],
   authors: [{ name: "Sujal Garg", url: SITE_URL }],
   creator: "Sujal Garg",
-  alternates: {
-    canonical: SITE_URL,
-  },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
     siteName: "Sujal Garg",
-    title: "Sujal Garg — Independent Product Builder & Full-Stack Developer",
-    description:
-      "Independent Product Builder, Full-Stack Developer, and AI Automation Engineer based in India. Explore Scenara, VoxFlow, ZenTower, Roast Arena, and more.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sujal Garg — Independent Product Builder & Full-Stack Developer",
-    description:
-      "Independent Product Builder, Full-Stack Developer, and AI Automation Engineer based in India.",
+    title: TITLE,
+    description: DESCRIPTION,
     creator: "@sujal_twt",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
+
+export const viewport: Viewport = {
+  themeColor: "#f7f6f2",
+};
+
+/* Hides the hero until the motion layer takes over, so it never flashes before
+   its intro. Falls back to showing everything if scripts fail to boot. */
+const PRE_HIDE = `(function(d){d.classList.add('js');setTimeout(function(){if(!window.__motionReady)d.classList.remove('js')},2500)})(document.documentElement)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
     >
-      <body className="loading">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PRE_HIDE }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
